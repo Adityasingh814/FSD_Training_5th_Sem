@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Class Timetable</title>
+  <style>
+    :root{
+      --bg:#0f172a;      
+      --card:#111827;      
+      --ink:#e5e7eb;       
+      --muted:#94a3b8;     
+      --accent:#22d3ee;    
+      --accent-2:#a78bfa;  
+    }
+    html,body{height:100%;}
+    body{
+      margin:0; font-family:system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, 'Helvetica Neue', Arial;
+      background:linear-gradient(135deg, var(--bg), #060b1b 40%);
+      color:var(--ink);
+      display:flex; align-items:center; justify-content:center; padding:24px;
+    }
+    .wrapper{max-width:1100px; width:100%;}
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+      border:1px solid rgba(255,255,255,0.08);
+      border-radius:18px; box-shadow:0 10px 30px rgba(0,0,0,.35);
+      overflow:hidden;
+    }
+    header{
+      padding:18px 20px; display:flex; gap:12px; align-items:center; justify-content:space-between; flex-wrap:wrap;
+      background:radial-gradient(1200px 300px at 10% -10%, rgba(34,211,238,.25), transparent),
+                 radial-gradient(900px 260px at 100% 0%, rgba(167,139,250,.25), transparent);
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    header h1{font-size:1.25rem; margin:0; letter-spacing:.3px}
+    .meta{font-size:.9rem; color:var(--muted)}
+    .legend{display:flex; gap:12px; flex-wrap:wrap; font-size:.85rem}
+    .chip{display:inline-flex; gap:8px; align-items:center; padding:6px 10px; border:1px solid rgba(255,255,255,.12); border-radius:999px;}
+    .dot{width:10px; height:10px; border-radius:50%}
+
+    table{width:100%; border-collapse:separate; border-spacing:0;}
+    caption{caption-side:top; text-align:left; padding:12px 20px; color:var(--muted)}
+    thead th{position:sticky; top:0; background:#0b1226;}
+    th, td{padding:12px 14px; text-align:center; border-bottom:1px solid rgba(255,255,255,.08);}    
+    thead th{font-weight:600; letter-spacing:.4px; color:#dbeafe;}
+    tbody td:first-child, thead th:first-child{ text-align:left; font-weight:600; color:#cbd5e1; width:120px;}
+
+    /* subject blocks */
+    .cell{
+      background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.06); border-radius:12px;
+      padding:8px 10px; line-height:1.2; backdrop-filter: blur(2px);
+    }
+    .sub{font-weight:600}
+    .teacher{font-size:.78rem; color:var(--muted)}
+    .lab{border-left:4px solid var(--accent);}
+    .core{border-left:4px solid var(--accent-2);}    
+    .break{color:#94a3b8; font-style:italic}
+
+    /* responsive */
+    @media (max-width: 900px){
+      thead th:nth-child(n+4), tbody td:nth-child(n+4){ display:none; }
+    }
+    @media (max-width: 640px){
+      thead th:nth-child(n+3), tbody td:nth-child(n+3){ display:none; }
+    }
+
+    
+    @media print{
+      body{background:white; padding:0}
+      .card{box-shadow:none; border:none}
+      header{background:white; border:none}
+      .legend{display:none}
+      thead th{background:#eef2ff; color:#111827}
+      td .cell{background:#fff; border-color:#e5e7eb}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="card">
+      <header>
+        <div>
+          <h1>Class Timetable — Semester VI</h1>
+          <div class="meta">Department of CSE • Section: A • Session: 2025</div>
+        </div>
+        <div class="legend">
+          <span class="chip"><span class="dot" style="background:var(--accent)"></span> Lab</span>
+          <span class="chip"><span class="dot" style="background:var(--accent-2)"></span> Core</span>
+          <span class="chip">Room: 504 (Core) • Lab: L-2</span>
+        </div>
+      </header>
+
+      <caption>Note: Edit subjects/teachers easily—this is plain HTML.</caption>
+      <table>
+        <thead>
+          <tr>
+            <th>Time</th>
+            <th>Monday</th>
+            <th>Tuesday</th>
+            <th>Wednesday</th>
+            <th>Thursday</th>
+            <th>Friday</th>
+            <th>Saturday</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>09:00 – 10:00</td>
+            <td><div class="cell core"><div class="sub">DSA</div><div class="teacher">Dr. Verma</div></div></td>
+            <td><div class="cell core"><div class="sub">DBMS</div><div class="teacher">Prof. Rao</div></div></td>
+            <td><div class="cell core"><div class="sub">OS</div><div class="teacher">Ms. Neha</div></div></td>
+            <td><div class="cell core"><div class="sub">TOC</div><div class="teacher">Dr. Singh</div></div></td>
+            <td><div class="cell core"><div class="sub">Java</div><div class="teacher">Mr. Ajay</div></div></td>
+            <td><div class="cell"><div class="sub">Mentoring</div><div class="teacher">Class Advisor</div></div></td>
+          </tr>
+          <tr>
+            <td>10:00 – 11:00</td>
+            <td><div class="cell core"><div class="sub">DBMS</div><div class="teacher">Prof. Rao</div></div></td>
+            <td><div class="cell core"><div class="sub">OS</div><div class="teacher">Ms. Neha</div></div></td>
+            <td><div class="cell core"><div class="sub">TOC</div><div class="teacher">Dr. Singh</div></div></td>
+            <td><div class="cell core"><div class="sub">Java</div><div class="teacher">Mr. Ajay</div></div></td>
+            <td><div class="cell core"><div class="sub">DSA</div><div class="teacher">Dr. Verma</div></div></td>
+            <td><div class="cell"><div class="sub">Library</div><div class="teacher">—</div></div></td>
+          </tr>
+          <tr>
+            <td>11:00 – 11:15</td>
+            <td colspan="6" class="break">Short Break</td>
+          </tr>
+          <tr>
+            <td>11:15 – 12:15</td>
+            <td><div class="cell lab"><div class="sub">DBMS Lab</div><div class="teacher">Lab L-2</div></div></td>
+            <td><div class="cell core"><div class="sub">TOC</div><div class="teacher">Dr. Singh</div></div></td>
+            <td><div class="cell core"><div class="sub">Java</div><div class="teacher">Mr. Ajay</div></div></td>
+            <td><div class="cell core"><div class="sub">DSA</div><div class="teacher">Dr. Verma</div></div></td>
+            <td><div class="cell core"><div class="sub">OS</div><div class="teacher">Ms. Neha</div></div></td>
+            <td><div class="cell"><div class="sub">Sports</div><div class="teacher">Ground</div></div></td>
+          </tr>
+          <tr>
+            <td>12:15 – 01:15</td>
+            <td><div class="cell lab"><div class="sub">DBMS Lab</div><div class="teacher">Lab L-2</div></div></td>
+            <td><div class="cell core"><div class="sub">Java</div><div class="teacher">Mr. Ajay</div></div></td>
+            <td><div class="cell core"><div class="sub">DSA</div><div class="teacher">Dr. Verma</div></div></td>
+            <td><div class="cell core"><div class="sub">OS</div><div class="teacher">Ms. Neha</div></div></td>
+            <td><div class="cell core"><div class="sub">TOC</div><div class="teacher">Dr. Singh</div></div></td>
+            <td><div class="cell"><div class="sub">Club</div><div class="teacher">—</div></div></td>
+          </tr>
+          <tr>
+            <td>01:15 – 02:00</td>
+            <td colspan="6" class="break">Lunch Break</td>
+          </tr>
+          <tr>
+            <td>02:00 – 03:00</td>
+            <td><div class="cell core"><div class="sub">OS</div><div class="teacher">Ms. Neha</div></div></td>
+            <td><div class="cell core"><div class="sub">DSA</div><div class="teacher">Dr. Verma</div></div></td>
+            <td><div class="cell core"><div class="sub">DBMS</div><div class="teacher">Prof. Rao</div></div></td>
+            <td><div class="cell core"><div class="sub">Elective</div><div class="teacher">TBD</div></div></td>
+            <td><div class="cell core"><div class="sub">Java</div><div class="teacher">Mr. Ajay</div></div></td>
+            <td><div class="cell"><div class="sub">—</div><div class="teacher">—</div></div></td>
+          </tr>
+          <tr>
+            <td>03:00 – 04:00</td>
+            <td><div class="cell core"><div class="sub">TOC</div><div
